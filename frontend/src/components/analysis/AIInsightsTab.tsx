@@ -1,3 +1,4 @@
+import { TrendingDownIcon, TrendingUpIcon } from 'lucide-react'
 // AI Insights tab: an auto-generated bull/bear read of the fundamentals.
 // Deterministic (rule-based) synthesis from /stock/{sym}/insights.
 import { useEffect, useState } from 'react'
@@ -51,7 +52,7 @@ export default function AIInsightsTab({ symbol }: { symbol: string }) {
       <div className="insight-cols">
         <div className="card insight-case bull">
           <div className="insight-case-head">
-            <span className="insight-case-icon">📈</span> Bull Case
+            <span className="insight-case-icon"><TrendingUpIcon size={18} strokeWidth={2} aria-hidden /></span> Bull Case
           </div>
           {data.bull.length === 0 ? (
             <div className="insight-empty">No notable strengths detected.</div>
@@ -69,7 +70,7 @@ export default function AIInsightsTab({ symbol }: { symbol: string }) {
 
         <div className="card insight-case bear">
           <div className="insight-case-head">
-            <span className="insight-case-icon">📉</span> Bear Case
+            <span className="insight-case-icon"><TrendingDownIcon size={18} strokeWidth={2} aria-hidden /></span> Bear Case
           </div>
           {data.bear.length === 0 ? (
             <div className="insight-empty">No notable risks detected.</div>

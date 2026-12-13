@@ -1,3 +1,4 @@
+import { MoonIcon, SunIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useI18n } from '../../i18n'
 
@@ -25,6 +26,7 @@ export default function ThemeToggle() {
       title={`Switch to ${next} mode`}
       aria-label={`Switch to ${next} mode`}
     >
+      {theme === 'dark' ? <SunIcon size={15} strokeWidth={2} aria-hidden /> : <MoonIcon size={15} strokeWidth={2} aria-hidden />}
       {theme === 'dark' ? t('theme.toLight') : t('theme.toDark')}
     </button>
   )

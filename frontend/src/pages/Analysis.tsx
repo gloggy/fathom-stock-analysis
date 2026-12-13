@@ -1,3 +1,4 @@
+import { TriangleAlertIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { useI18n } from '../i18n'
@@ -78,7 +79,7 @@ export default function Analysis() {
   if (error) {
     return (
       <div className="center-state">
-        <div style={{ fontSize: 34 }}>⚠️</div>
+        <TriangleAlertIcon size={34} strokeWidth={1.5} aria-hidden style={{ color: 'var(--orange)' }} />
         <div>
           Couldn't load <b>{sym}</b>
         </div>

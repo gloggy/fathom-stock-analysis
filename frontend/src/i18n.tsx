@@ -13,8 +13,8 @@ const STRINGS: Record<string, [string, string]> = {
   'nav.macro': ['Macro', 'מאקרו'],
   'nav.settings': ['Settings', 'הגדרות'],
   'search.placeholder': ['Search stocks, symbol, companies…  (e.g. AAPL)', 'חיפוש מניה, סימול או חברה…  (למשל AAPL)'],
-  'theme.toLight': ['☀️ Light', '☀️ בהיר'],
-  'theme.toDark': ['🌙 Dark', '🌙 כהה'],
+  'theme.toLight': ['Light', 'בהיר'],
+  'theme.toDark': ['Dark', 'כהה'],
 
   // top-bar auth + user menu
   'auth.login': ['Log in', 'התחברות'],
@@ -60,9 +60,9 @@ const STRINGS: Record<string, [string, string]> = {
   'home.search.placeholder': ['Search a symbol or company…  (e.g. AAPL)', 'חיפוש סימול או חברה…  (למשל AAPL)'],
   'home.analyze': ['Analyze', 'נתח'],
   'home.section.snapshot': ['Market Snapshot', 'תמונת שוק'],
-  'home.section.hot': ['🔥 Hot Stocks', '🔥 מניות חמות'],
+  'home.section.hot': ['Hot Stocks', 'מניות חמות'],
   'home.section.hot.sub': ["Today's biggest movers", 'המניות שזזו הכי הרבה היום'],
-  'home.section.news': ['📰 Market News', '📰 חדשות שוק'],
+  'home.section.news': ['Market News', 'חדשות שוק'],
   'home.section.news.sub': ['Top financial headlines, refreshed through the day', 'כותרות פיננסיות מובילות, מתעדכן במהלך היום'],
   'home.news.empty': ['News is taking a break — check back shortly.', 'החדשות בהפסקה — בדקו שוב בקרוב.'],
   'home.section.quick': ['Quick Actions', 'פעולות מהירות'],

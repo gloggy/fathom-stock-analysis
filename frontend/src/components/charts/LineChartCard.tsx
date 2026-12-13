@@ -1,3 +1,4 @@
+import { Maximize2Icon } from 'lucide-react'
 import LineChart, { type LineFormat, type LinePoint } from './LineChart'
 
 interface Props {
@@ -16,7 +17,7 @@ export default function LineChartCard({ title, data, color, format, loading, onE
         <span className="chart-card-title">{title}</span>
         {onExpand && (
           <button className="expand-btn" onClick={onExpand} aria-label={`Expand ${title}`} title="Expand">
-            ⛶
+            <Maximize2Icon size={14} strokeWidth={2} aria-hidden />
           </button>
         )}
       </div>

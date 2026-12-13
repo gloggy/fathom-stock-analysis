@@ -1,7 +1,7 @@
 // A lightweight chart modal for market indexes (S&P 500, Nasdaq, VIX, …) and
 // other non-fundamental symbols. Shows the price chart with a range selector
 // and the change over the selected window. Indexes are unitless (no currency).
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { api } from '../api/client'
 import { RANGES, type History, type Quote, type Range } from '../types'
 import PriceChart from './charts/PriceChart'
@@ -33,7 +33,7 @@ export default function IndexModal({
 }: {
   symbol: string
   name: string
-  icon?: string
+  icon?: ReactNode
   quote?: Quote | null
   onClose: () => void
 }) {

@@ -29,7 +29,7 @@ export default function Watchlist() {
 
       {items.length === 0 ? (
         <div className="center-state">
-          Your watchlist is empty. Open a company and click “☆ Add to Watchlist”.
+          Your watchlist is empty. Open a company and click “Watch”.
         </div>
       ) : (
         <div className="card" style={{ padding: 0, overflow: 'hidden' }}>

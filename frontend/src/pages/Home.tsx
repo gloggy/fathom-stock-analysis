@@ -1,3 +1,5 @@
+import { Maximize2Icon, ActivityIcon, CoinsIcon, CpuIcon, GemIcon, HandCoinsIcon, LandmarkIcon, RocketIcon, ScaleIcon, SearchIcon, SlidersHorizontalIcon, StarIcon, TrendingDownIcon, TrendingUpIcon } from 'lucide-react'
+import { IC } from '../icons'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuoteMap } from '../hooks/useQuotes'
@@ -13,10 +15,10 @@ import NewsList from '../components/NewsList'
 const HERO_TICKERS = ['AAPL', 'MSFT', 'NVDA', 'META', 'TSLA']
 
 const INDICES = [
-  { sym: '^GSPC', name: 'S&P 500', icon: '📈' },
-  { sym: '^IXIC', name: 'Nasdaq', icon: '💻' },
-  { sym: '^DJI', name: 'Dow Jones', icon: '🏛️' },
-  { sym: '^VIX', name: 'Volatility (VIX)', icon: '🌡️' },
+  { sym: '^GSPC', name: 'S&P 500', icon: <TrendingUpIcon {...IC} /> },
+  { sym: '^IXIC', name: 'Nasdaq', icon: <CpuIcon {...IC} /> },
+  { sym: '^DJI', name: 'Dow Jones', icon: <LandmarkIcon {...IC} /> },
+  { sym: '^VIX', name: 'Volatility (VIX)', icon: <ActivityIcon {...IC} /> },
 ]
 
 const POPULAR = [
@@ -35,11 +37,11 @@ const HOT_POOL = [
 ]
 
 const STRATEGIES = [
-  { key: 'value', icon: '🪙', color: '34,197,94' },
-  { key: 'growth', icon: '🚀', color: '59,130,246' },
-  { key: 'quality', icon: '💎', color: '168,85,247' },
-  { key: 'dividend', icon: '💰', color: '245,158,11' },
-  { key: 'beaten', icon: '📉', color: '239,68,68' },
+  { key: 'value', icon: <CoinsIcon {...IC} />, color: '34,197,94' },
+  { key: 'growth', icon: <RocketIcon {...IC} />, color: '59,130,246' },
+  { key: 'quality', icon: <GemIcon {...IC} />, color: '168,85,247' },
+  { key: 'dividend', icon: <HandCoinsIcon {...IC} />, color: '245,158,11' },
+  { key: 'beaten', icon: <TrendingDownIcon {...IC} />, color: '239,68,68' },
 ]
 
 function ChangePill({ pct }: { pct: number | null | undefined }) {
@@ -107,10 +109,10 @@ export default function Home() {
   }
 
   const ACTIONS = [
-    { k: 'analyze', icon: '🔍', color: '59,130,246', onClick: focusSearch },
-    { k: 'compare', icon: '⚖️', color: '168,85,247', onClick: () => navigate('/analysis/AAPL?tab=Compare') },
-    { k: 'screener', icon: '🧮', color: '34,197,94', onClick: () => navigate('/screener') },
-    { k: 'watchlist', icon: '⭐', color: '245,158,11', onClick: () => navigate('/watchlist') },
+    { k: 'analyze', icon: <SearchIcon {...IC} />, color: '59,130,246', onClick: focusSearch },
+    { k: 'compare', icon: <ScaleIcon {...IC} />, color: '168,85,247', onClick: () => navigate('/analysis/AAPL?tab=Compare') },
+    { k: 'screener', icon: <SlidersHorizontalIcon {...IC} />, color: '34,197,94', onClick: () => navigate('/screener') },
+    { k: 'watchlist', icon: <StarIcon {...IC} />, color: '245,158,11', onClick: () => navigate('/watchlist') },
   ]
 
   return (
@@ -120,7 +122,7 @@ export default function Home() {
         <h1>Fathom</h1>
         <p className="home-sub">{t('home.subtitle')}</p>
         <form className="hero-search" onSubmit={submit}>
-          <span className="hero-search-icon">🔍</span>
+          <span className="hero-search-icon"><SearchIcon {...IC} /></span>
           <input
             ref={searchRef}
             value={q}
@@ -155,7 +157,7 @@ export default function Home() {
                 onClick={() => setOpenIdx(idx)}
                 title={`View ${idx.name} chart`}
               >
-                <span className="snap-expand">⛶</span>
+                <span className="snap-expand"><Maximize2Icon size={14} strokeWidth={2} aria-hidden /></span>
                 <div className="snap-top">
                   <span className="snap-icon">{idx.icon}</span>
                   <span className="snap-name">{idx.name}</span>

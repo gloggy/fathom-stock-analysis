@@ -1,13 +1,15 @@
+import { BriefcaseIcon, GlobeIcon, HouseIcon, SettingsIcon, SlidersHorizontalIcon, StarIcon } from 'lucide-react'
+import { IC } from '../../icons'
 import { NavLink } from 'react-router-dom'
 import { useI18n } from '../../i18n'
 
 const NAV = [
-  { to: '/', key: 'nav.home', icon: '🏠' },
-  { to: '/screener', key: 'nav.screener', icon: '🧮' },
-  { to: '/watchlist', key: 'nav.watchlist', icon: '⭐' },
-  { to: '/portfolio', key: 'nav.portfolio', icon: '📊' },
-  { to: '/macro', key: 'nav.macro', icon: '🌐' },
-  { to: '/settings', key: 'nav.settings', icon: '⚙️' },
+  { to: '/', key: 'nav.home', icon: <HouseIcon {...IC} /> },
+  { to: '/screener', key: 'nav.screener', icon: <SlidersHorizontalIcon {...IC} /> },
+  { to: '/watchlist', key: 'nav.watchlist', icon: <StarIcon {...IC} /> },
+  { to: '/portfolio', key: 'nav.portfolio', icon: <BriefcaseIcon {...IC} /> },
+  { to: '/macro', key: 'nav.macro', icon: <GlobeIcon {...IC} /> },
+  { to: '/settings', key: 'nav.settings', icon: <SettingsIcon {...IC} /> },
 ]
 
 export default function Sidebar() {

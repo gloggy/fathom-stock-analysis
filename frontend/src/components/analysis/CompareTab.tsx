@@ -1,3 +1,4 @@
+import { Maximize2Icon } from 'lucide-react'
 // Compare tab: 2-4 tickers side by side — a key-metrics table plus a grid of
 // overlaid comparison charts, each expandable to a large modal.
 import { useEffect, useState } from 'react'
@@ -184,7 +185,7 @@ export default function CompareTab({ symbol }: { symbol: string }) {
                       aria-label={`Expand ${chart.title}`}
                       title="Expand"
                     >
-                      ⛶
+                      <Maximize2Icon size={14} strokeWidth={2} aria-hidden />
                     </button>
                   </div>
                   <MultiLineChart rows={rows} series={series} format={chart.format} height={240} />

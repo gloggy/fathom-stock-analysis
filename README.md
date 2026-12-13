@@ -58,7 +58,7 @@ npm install
 npm run dev
 ```
 
-On Windows, `Setup Fathom.bat` and `Start Fathom.bat` do the same in one click.
+On Windows, run `Setup Fathom.bat` once, then `Fathom.vbs` is a single button: click to open the app, click again to close it (closing all its tabs also stops it).
 Deployment (Vercel + Render) is described in [DEPLOY.md](DEPLOY.md).
 
 ## Notes

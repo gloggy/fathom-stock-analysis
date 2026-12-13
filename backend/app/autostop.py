@@ -1,7 +1,7 @@
 """Auto-stop watchdog.
 
 When the app is launched in "app mode" (env var FATHOM_AUTOSTOP=1, set by the
-silent launcher), the browser sends a heartbeat every few seconds. If no
+Fathom.vbs launcher), the browser sends a heartbeat every few seconds. If no
 heartbeat arrives for AUTOSTOP_TIMEOUT seconds -- i.e. the user closed every
 Fathom tab -- this watchdog shuts the backend down *and* kills the frontend
 dev server, so nothing is left running in the background.

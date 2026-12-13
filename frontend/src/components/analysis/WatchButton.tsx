@@ -1,3 +1,4 @@
+import { StarIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { api } from '../../api/client'
 
@@ -39,7 +40,8 @@ export default function WatchButton({ symbol }: { symbol: string }) {
       disabled={busy}
       title={inList ? 'Remove from watchlist' : 'Add to watchlist'}
     >
-      {inList ? '★ Watching' : '☆ Watch'}
+      <StarIcon size={15} strokeWidth={2} fill={inList ? 'currentColor' : 'none'} aria-hidden />
+      {inList ? 'Watching' : 'Watch'}
     </button>
   )
 }

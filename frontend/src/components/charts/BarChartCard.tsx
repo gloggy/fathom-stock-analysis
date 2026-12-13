@@ -1,3 +1,4 @@
+import { Maximize2Icon } from 'lucide-react'
 import {
   Bar,
   BarChart,
@@ -51,7 +52,7 @@ export default function BarChartCard({
         <span className="chart-card-title">{title}</span>
         {onExpand && (
           <button className="expand-btn" onClick={onExpand} aria-label={`Expand ${title}`} title="Expand">
-            ⛶
+            <Maximize2Icon size={14} strokeWidth={2} aria-hidden />
           </button>
         )}
       </div>

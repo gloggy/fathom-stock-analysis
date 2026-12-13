@@ -50,11 +50,15 @@ if errorlevel 1 (
 )
 
 echo.
-echo   [3/3] Done!
+echo   [3/3] Creating the "Fathom" desktop shortcut...
+powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\Fathom.lnk'); $s.TargetPath='wscript.exe'; $s.Arguments='\"%~dp0Fathom.vbs\"'; $s.WorkingDirectory='%~dp0'; $s.IconLocation='%~dp0fathom.ico'; $s.Description='Open / close Fathom'; $s.Save()" >nul 2>&1
+
+echo.
+echo   Done!
 echo.
 echo   ===========================================
 echo     Setup complete.
-echo     Now run "Start Fathom.bat" to launch the app.
+echo     Use the "Fathom" icon on your desktop: click to open, click again to close.
 echo   ===========================================
 echo.
 pause

@@ -1,3 +1,4 @@
+import { CheckIcon, XIcon } from 'lucide-react'
 // Score tab: Piotroski F-Score (fundamental strength) + Altman Z-Score
 // (bankruptcy risk), both computed from the latest two annual statements.
 import { useEffect, useState } from 'react'
@@ -18,7 +19,7 @@ const Z_COLOR: Record<string, string> = {
 function Mark({ passed }: { passed: boolean | null }) {
   if (passed === null) return <span className="score-mark na">–</span>
   return (
-    <span className={`score-mark ${passed ? 'pass' : 'fail'}`}>{passed ? '✓' : '✕'}</span>
+    <span className={`score-mark ${passed ? 'pass' : 'fail'}`}>{passed ? <CheckIcon size={14} strokeWidth={2.5} aria-hidden /> : <XIcon size={14} strokeWidth={2.5} aria-hidden />}</span>
   )
 }
 

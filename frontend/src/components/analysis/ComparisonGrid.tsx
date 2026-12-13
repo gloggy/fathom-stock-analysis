@@ -1,3 +1,4 @@
+import { Maximize2Icon } from 'lucide-react'
 // Multi-series comparison view for the Balance Sheet and Cash Flow tabs.
 // Each "group" is a grouped bar chart comparing 2-4 related line items over time.
 import { useEffect, useState } from 'react'
@@ -177,7 +178,7 @@ export default function ComparisonGrid({ symbol, statement }: { symbol: string; 
                     aria-label={`Expand ${g.title}`}
                     title="Expand"
                   >
-                    ⛶
+                    <Maximize2Icon size={14} strokeWidth={2} aria-hidden />
                   </button>
                 </div>
                 <GroupedBarChart rows={toRows(data, vis, freq, count)} series={vis} height={230} />

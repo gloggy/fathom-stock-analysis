@@ -93,7 +93,7 @@ export default function Login() {
         {/* DEV ONLY — quick access to the main user. Remove before shipping. */}
         {import.meta.env.DEV && (
           <button type="button" className="dev-login-btn" onClick={enterAsMainUser} disabled={busy}>
-            ⚡ Enter as main user (dev)
+            Enter as main user (dev)
           </button>
         )}
       </div>

@@ -1,3 +1,6 @@
+import type { ReactNode } from 'react'
+import { BuildingIcon, CircleIcon, GlobeIcon, ShoppingBagIcon, Building2Icon, CoinsIcon, CpuIcon, FactoryIcon, FuelIcon, GemIcon, HandCoinsIcon, HeartPulseIcon, LightbulbIcon, PickaxeIcon, RadioTowerIcon, RocketIcon, ShieldIcon, ShoppingCartIcon, TrendingDownIcon } from 'lucide-react'
+import { IC } from '../icons'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
@@ -122,36 +125,36 @@ const DEFAULTS: FilterState = {
 
 interface Preset {
   key: string
-  icon: string
+  icon: ReactNode
   label: string
   filters: Record<string, string>
 }
 const PRESETS: Preset[] = [
-  { key: 'value', icon: '🪙', label: 'Value Stocks', filters: { pe: 'lt15' } },
-  { key: 'growth', icon: '🚀', label: 'Growth Stocks', filters: { revGrowth: 'gt10' } },
-  { key: 'quality', icon: '💎', label: 'Quality Companies', filters: { margin: 'gt20', debt: 'Low' } },
-  { key: 'dividend', icon: '💰', label: 'Dividend Stocks', filters: { divYield: 'gt3' } },
-  { key: 'lowdebt', icon: '🛡️', label: 'Low Debt', filters: { debt: 'Low' } },
-  { key: 'beaten', icon: '📉', label: 'Beaten Down Stocks', filters: { revGrowth: 'neg' } },
+  { key: 'value', icon: <CoinsIcon {...IC} />, label: 'Value Stocks', filters: { pe: 'lt15' } },
+  { key: 'growth', icon: <RocketIcon {...IC} />, label: 'Growth Stocks', filters: { revGrowth: 'gt10' } },
+  { key: 'quality', icon: <GemIcon {...IC} />, label: 'Quality Companies', filters: { margin: 'gt20', debt: 'Low' } },
+  { key: 'dividend', icon: <HandCoinsIcon {...IC} />, label: 'Dividend Stocks', filters: { divYield: 'gt3' } },
+  { key: 'lowdebt', icon: <ShieldIcon {...IC} />, label: 'Low Debt', filters: { debt: 'Low' } },
+  { key: 'beaten', icon: <TrendingDownIcon {...IC} />, label: 'Beaten Down Stocks', filters: { revGrowth: 'neg' } },
 ]
 
-// Quick-pick sector chips. An emoji makes them easier to scan.
-const SECTOR_ICONS: Record<string, string> = {
-  Technology: '💻',
-  Financials: '🏦',
-  'Financial Services': '🏦',
-  Healthcare: '⚕️',
-  'Consumer Cyclical': '🛍️',
-  'Consumer Defensive': '🛒',
-  Consumer: '🛒',
-  Industrials: '🏗️',
-  Energy: '⛽',
-  'Basic Materials': '⛏️',
-  Materials: '⛏️',
-  'Real Estate': '🏢',
-  Utilities: '💡',
-  'Communication Services': '📡',
-  Communication: '📡',
+// Quick-pick sector chips. An icon makes them easier to scan.
+const SECTOR_ICONS: Record<string, ReactNode> = {
+  Technology: <CpuIcon {...IC} />,
+  Financials: <Building2Icon {...IC} />,
+  'Financial Services': <Building2Icon {...IC} />,
+  Healthcare: <HeartPulseIcon {...IC} />,
+  'Consumer Cyclical': <ShoppingBagIcon {...IC} />,
+  'Consumer Defensive': <ShoppingCartIcon {...IC} />,
+  Consumer: <ShoppingCartIcon {...IC} />,
+  Industrials: <FactoryIcon {...IC} />,
+  Energy: <FuelIcon {...IC} />,
+  'Basic Materials': <PickaxeIcon {...IC} />,
+  Materials: <PickaxeIcon {...IC} />,
+  'Real Estate': <BuildingIcon {...IC} />,
+  Utilities: <LightbulbIcon {...IC} />,
+  'Communication Services': <RadioTowerIcon {...IC} />,
+  Communication: <RadioTowerIcon {...IC} />,
 }
 
 function DebtBadge({ level }: { level: Stock['debt'] }) {
@@ -309,7 +312,7 @@ export default function Screener() {
       <div className="sector-label">Sector</div>
       <div className="sector-chips">
         <button className={`sector-chip${sector === 'all' ? ' active' : ''}`} onClick={() => setSector('all')}>
-          🌐 All <span className="cnt">{rows.length}</span>
+          <GlobeIcon {...IC} /> All <span className="cnt">{rows.length}</span>
         </button>
         {sectors.map((s) => (
           <button
@@ -317,7 +320,7 @@ export default function Screener() {
             className={`sector-chip${sector === s.name ? ' active' : ''}`}
             onClick={() => setSector((cur) => (cur === s.name ? 'all' : s.name))}
           >
-            {SECTOR_ICONS[s.name] ?? '•'} {s.name} <span className="cnt">{s.count}</span>
+            {SECTOR_ICONS[s.name] ?? <CircleIcon {...IC} />} {s.name} <span className="cnt">{s.count}</span>
           </button>
         ))}
       </div>

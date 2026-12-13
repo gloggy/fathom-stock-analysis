@@ -1,3 +1,6 @@
+import type { ReactNode } from 'react'
+import { Maximize2Icon, ActivityIcon, Building2Icon, BuildingIcon, ChartSplineIcon, CpuIcon, DollarSignIcon, DropletIcon, FactoryIcon, LandmarkIcon, MedalIcon, ShoppingBagIcon, StethoscopeIcon, TrendingUpIcon, ZapIcon } from 'lucide-react'
+import { IC } from '../icons'
 import { useEffect, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useQuoteMap } from '../hooks/useQuotes'
@@ -8,25 +11,25 @@ import IndexModal from '../components/IndexModal'
 
 // --- Symbol config ---
 const INDICES = [
-  { sym: '^GSPC', name: 'S&P 500', icon: '📈' },
-  { sym: '^IXIC', name: 'Nasdaq', icon: '💻' },
-  { sym: '^DJI', name: 'Dow Jones', icon: '🏛️' },
-  { sym: '^RUT', name: 'Russell 2000', icon: '🏢' },
-  { sym: '^VIX', name: 'Volatility (VIX)', icon: '🌡️' },
+  { sym: '^GSPC', name: 'S&P 500', icon: <TrendingUpIcon {...IC} /> },
+  { sym: '^IXIC', name: 'Nasdaq', icon: <CpuIcon {...IC} /> },
+  { sym: '^DJI', name: 'Dow Jones', icon: <LandmarkIcon {...IC} /> },
+  { sym: '^RUT', name: 'Russell 2000', icon: <BuildingIcon {...IC} /> },
+  { sym: '^VIX', name: 'Volatility (VIX)', icon: <ActivityIcon {...IC} /> },
 ]
 const COMMODITIES = [
-  { sym: 'CL=F', name: 'Crude Oil', icon: '🛢️', unit: '$' },
-  { sym: 'GC=F', name: 'Gold', icon: '🥇', unit: '$' },
-  { sym: 'DX-Y.NYB', name: 'Dollar Index', icon: '💵', unit: '' },
+  { sym: 'CL=F', name: 'Crude Oil', icon: <DropletIcon {...IC} />, unit: '$' },
+  { sym: 'GC=F', name: 'Gold', icon: <MedalIcon {...IC} />, unit: '$' },
+  { sym: 'DX-Y.NYB', name: 'Dollar Index', icon: <DollarSignIcon {...IC} />, unit: '' },
   { sym: 'BTC-USD', name: 'Bitcoin', icon: '₿', unit: '$' },
 ]
 const SECTORS = [
-  { sym: 'XLK', name: 'Technology', icon: '💻' },
-  { sym: 'XLV', name: 'Healthcare', icon: '🩺' },
-  { sym: 'XLF', name: 'Financials', icon: '🏦' },
-  { sym: 'XLE', name: 'Energy', icon: '⚡' },
-  { sym: 'XLY', name: 'Consumer', icon: '🛍️' },
-  { sym: 'XLI', name: 'Industrials', icon: '🏭' },
+  { sym: 'XLK', name: 'Technology', icon: <CpuIcon {...IC} /> },
+  { sym: 'XLV', name: 'Healthcare', icon: <StethoscopeIcon {...IC} /> },
+  { sym: 'XLF', name: 'Financials', icon: <Building2Icon {...IC} /> },
+  { sym: 'XLE', name: 'Energy', icon: <ZapIcon {...IC} /> },
+  { sym: 'XLY', name: 'Consumer', icon: <ShoppingBagIcon {...IC} /> },
+  { sym: 'XLI', name: 'Industrials', icon: <FactoryIcon {...IC} /> },
 ]
 const TEN_Y = '^TNX'
 const TWO_Y = '2YY=F'
@@ -70,7 +73,7 @@ function StatCard({
   children,
   onClick,
 }: {
-  icon: string
+  icon: ReactNode
   name: string
   value: string
   children?: React.ReactNode
@@ -79,7 +82,7 @@ function StatCard({
   const cls = `snap-card${onClick ? ' snap-clickable' : ''}`
   const inner = (
     <>
-      {onClick && <span className="snap-expand">⛶</span>}
+      {onClick && <span className="snap-expand"><Maximize2Icon size={14} strokeWidth={2} aria-hidden /></span>}
       <div className="snap-top">
         <span className="snap-icon">{icon}</span>
         <span className="snap-name">{name}</span>
@@ -111,7 +114,7 @@ export default function Macro() {
   const [reload, setReload] = useState(0)
   const [updated, setUpdated] = useState<Date | null>(null)
   const [fg, setFg] = useState<FearGreed | null>(null)
-  const [openSym, setOpenSym] = useState<{ sym: string; name: string; icon: string } | null>(null)
+  const [openSym, setOpenSym] = useState<{ sym: string; name: string; icon: ReactNode } | null>(null)
 
   useEffect(() => {
     let active = true
@@ -248,14 +251,14 @@ export default function Macro() {
           <h2>Rates &amp; Bonds</h2>
         </div>
         <div className="macro-grid">
-          <StatCard icon="🏦" name="US 10Y Yield" value={tenY != null ? `${tenY.toFixed(2)}%` : '—'}>
+          <StatCard icon={<Building2Icon {...IC} />} name="US 10Y Yield" value={tenY != null ? `${tenY.toFixed(2)}%` : '—'}>
             <span className={`chg ${(tenYbps ?? 0) >= 0 ? 'pos' : 'neg'}`}>{bps(tenYbps)}</span>
           </StatCard>
-          <StatCard icon="🏦" name="US 2Y Yield" value={twoY != null ? `${twoY.toFixed(2)}%` : '—'}>
+          <StatCard icon={<Building2Icon {...IC} />} name="US 2Y Yield" value={twoY != null ? `${twoY.toFixed(2)}%` : '—'}>
             <span className={`chg ${(twoYbps ?? 0) >= 0 ? 'pos' : 'neg'}`}>{bps(twoYbps)}</span>
           </StatCard>
           <StatCard
-            icon="📐"
+            icon={<ChartSplineIcon {...IC} />}
             name="2Y / 10Y Spread"
             value={spread != null ? `${spread >= 0 ? '+' : ''}${spread.toFixed(2)}%` : '—'}
           >
@@ -263,7 +266,7 @@ export default function Macro() {
               {spread == null ? '—' : spread >= 0 ? 'Normal curve' : 'Inverted'}
             </span>
           </StatCard>
-          <StatCard icon="🏛️" name="Fed Funds Rate" value={`${FED_FUNDS.toFixed(2)}%`}>
+          <StatCard icon={<LandmarkIcon {...IC} />} name="Fed Funds Rate" value={`${FED_FUNDS.toFixed(2)}%`}>
             <span className="chg muted">FOMC target · demo</span>
           </StatCard>
         </div>

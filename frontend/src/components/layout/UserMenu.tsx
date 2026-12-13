@@ -1,3 +1,4 @@
+import { BriefcaseIcon, ChevronDownIcon, SettingsIcon, StarIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../auth'
@@ -37,7 +38,7 @@ export default function UserMenu() {
       <button className="user-menu-trigger" onClick={() => setOpen((v) => !v)}>
         <span className="user-avatar">{initial}</span>
         <span className="user-name">{label}</span>
-        <span className="user-caret">▾</span>
+        <ChevronDownIcon className="user-caret" size={14} strokeWidth={2} aria-hidden />
       </button>
       {open && (
         <div className="user-menu-pop" role="menu">
@@ -46,13 +47,13 @@ export default function UserMenu() {
             <div className="user-menu-email">{user.email}</div>
           </div>
           <Link to="/settings" className="user-menu-item" onClick={() => setOpen(false)}>
-            ⚙️ {t('menu.settings')}
+            <SettingsIcon size={16} strokeWidth={1.75} aria-hidden /> {t('menu.settings')}
           </Link>
           <Link to="/watchlist" className="user-menu-item" onClick={() => setOpen(false)}>
-            ⭐ {t('menu.watchlist')}
+            <StarIcon size={16} strokeWidth={1.75} aria-hidden /> {t('menu.watchlist')}
           </Link>
           <Link to="/portfolio" className="user-menu-item" onClick={() => setOpen(false)}>
-            📊 {t('menu.portfolio')}
+            <BriefcaseIcon size={16} strokeWidth={1.75} aria-hidden /> {t('menu.portfolio')}
           </Link>
           <button
             className="user-menu-item danger"

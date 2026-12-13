@@ -1,3 +1,4 @@
+import { TriangleAlertIcon } from 'lucide-react'
 import { Component, type ReactNode } from 'react'
 
 interface State {
@@ -29,7 +30,7 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, St
     return (
       <div className="auth-page">
         <div className="auth-card" style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: 40, marginBottom: 8 }}>😬</div>
+          <TriangleAlertIcon size={40} strokeWidth={1.5} aria-hidden style={{ color: 'var(--orange)', marginBottom: 8 }} />
           <h1 className="auth-title">Something went wrong</h1>
           <p className="auth-sub">
             We hit an unexpected error rendering this page. The details have been logged to
