@@ -374,3 +374,61 @@ def get_financials(symbol: str, statement: str, freq: str) -> dict:
         "periods": periods,
         "series": series,
     }
+
+
+def get_quotes_lite(symbols: list[str]) -> dict[str, dict]:
+    """Price + daily change for many symbols in ONE Yahoo request.
+
+    Used by list views (home page, macro) that only need the price and the day's
+    move. Much faster than get_quote(), which makes two requests per symbol.
+    US symbols only: Tel-Aviv (.TA) prices need the currency check in get_quote().
+    Symbols Yahoo returns nothing for are simply missing from the result.
+    """
+    if not symbols:
+        return {}
+    df = yf.download(
+        symbols,
+        period="5d",
+        interval="1d",
+        group_by="ticker",
+        auto_adjust=False,
+        progress=False,
+        threads=True,
+    )
+    out: dict[str, dict] = {}
+    for sym in symbols:
+        try:
+            closes = df[sym]["Close"]
+        except (KeyError, TypeError):
+            try:
+                closes = df["Close"] if len(symbols) == 1 else None
+            except (KeyError, TypeError):
+                closes = None
+        if closes is None:
+            continue
+        closes = closes.dropna() if not hasattr(closes, "columns") else closes.dropna(how="all")
+        if hasattr(closes, "columns"):  # single-symbol frames can keep a ticker level
+            closes = closes.iloc[:, 0]
+        if len(closes) == 0:
+            continue
+        factor = 1.0
+        price = _clean(closes.iloc[-1])
+        prev = _clean(closes.iloc[-2]) if len(closes) > 1 else None
+        if price is not None:
+            price /= factor
+        if prev is not None:
+            prev /= factor
+        change = price - prev if price is not None and prev else None
+        out[sym.upper()] = {
+            "symbol": sym.upper(),
+            "price": price,
+            "previous_close": prev,
+            "change": change,
+            "change_pct": (change / prev * 100) if change is not None else None,
+            "market_cap": None,
+            "currency": "USD",
+            "pe": None,
+            "dividend_yield": None,
+            "payout_ratio": None,
+        }
+    return out

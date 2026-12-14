@@ -10,6 +10,15 @@ _STATEMENTS = {"income", "balance", "cashflow"}
 _FREQS = {"annual", "quarterly"}
 
 
+@router.get("/quotes")
+def quotes(symbols: str = Query(..., description="Comma-separated symbols")):
+    """Batch price + daily change for list views (one upstream request)."""
+    try:
+        return stock.quotes(symbols.split(","))
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"quotes fetch failed: {e}")
+
+
 @router.get("/{symbol}/profile")
 def profile(symbol: str):
     try:

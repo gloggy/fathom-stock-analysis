@@ -46,6 +46,42 @@ def quote(symbol: str) -> dict:
     return cache.get_or_fetch(f"quote:{sym}", _TTL["quote"], lambda: yf.get_quote(sym))
 
 
+def quotes(symbols: list[str]) -> dict[str, dict]:
+    """Prices for many symbols at once. Fresh full quotes come from the cache;
+    everything else is fetched in a single batched Yahoo request."""
+    syms = list(dict.fromkeys(s.strip().upper() for s in symbols if s.strip()))[:100]
+    out: dict[str, dict] = {}
+    missing: list[str] = []
+    for s in syms:
+        hit = cache.peek(f"quote:{s}") or cache.peek(f"qlite:{s}")
+        if hit is not None:
+            out[s] = hit
+        else:
+            missing.append(s)
+    lite = [s for s in missing if not s.endswith(".TA")]
+    if lite:
+        try:
+            for s, q in yf.get_quotes_lite(lite).items():
+                cache.put(f"qlite:{s}", q, _TTL["quote"])
+                out[s] = q
+        except Exception:  # noqa: BLE001 - fall back to per-symbol quotes below
+            log.warning("batch quote download failed", exc_info=True)
+    # Whatever the batch could not price (and Tel-Aviv names) gets a full quote.
+    rest = [s for s in missing if s not in out]
+    if rest:
+        def one(s: str):
+            try:
+                return s, quote(s)
+            except Exception:  # noqa: BLE001
+                return s, None
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for s, q in pool.map(one, rest):
+                if q is not None:
+                    out[s] = q
+    return out
+
+
 def history(symbol: str, range: str) -> dict:
     sym = symbol.upper()
     ttl = _TTL["history_1d"] if range == "1D" else _TTL["history_other"]

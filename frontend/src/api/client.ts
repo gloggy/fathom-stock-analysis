@@ -76,6 +76,8 @@ async function send<T>(path: string, method: 'POST' | 'DELETE' | 'PATCH', body?:
 export const api = {
   profile: (sym: string) => get<Profile>(`/stock/${sym}/profile`),
   quote: (sym: string) => get<Quote>(`/stock/${sym}/quote`),
+  quotes: (syms: string[]) =>
+    get<Record<string, Quote>>(`/stock/quotes?symbols=${encodeURIComponent(syms.join(','))}`),
   snapshot: (sym: string) => get<Snapshot>(`/stock/${sym}/snapshot`),
   metrics: (sym: string) => get<Metrics>(`/stock/${sym}/metrics`),
   history: (sym: string, range: Range) => get<History>(`/stock/${sym}/history?range=${range}`),

@@ -70,3 +70,27 @@ def get_or_fetch(key: str, ttl_seconds: int, fetch_fn: Callable[[], Any]) -> Any
         )
         conn.commit()
     return value
+
+
+def peek(key: str) -> Any:
+    """Cached payload for `key` if still fresh, else None. Never fetches."""
+    now = time.time()
+    with _lock:
+        row = _get_conn().execute(
+            "SELECT payload, fetched_at, ttl_seconds FROM cache_entries WHERE key = ?",
+            (key,),
+        ).fetchone()
+    if row is not None and now - row[1] < row[2]:
+        return json.loads(row[0])
+    return None
+
+
+def put(key: str, value: Any, ttl_seconds: int) -> None:
+    with _lock:
+        conn = _get_conn()
+        conn.execute(
+            "INSERT OR REPLACE INTO cache_entries (key, payload, fetched_at, ttl_seconds) "
+            "VALUES (?, ?, ?, ?)",
+            (key, json.dumps(value), time.time(), ttl_seconds),
+        )
+        conn.commit()
