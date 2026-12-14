@@ -5,6 +5,9 @@
 '                   terminal windows and opens the browser.
 '   Running      -> stops both servers.
 '
+'   Code changes load by themselves while it runs (backend
+'   --reload, frontend hot reload), so no restart is needed.
+'
 '   Closing every Fathom tab also stops it automatically after
 '   about 20 seconds, so you rarely need the second click.
 '   Pin a shortcut to this file (icon: fathom.ico).
@@ -52,7 +55,7 @@ StopServers   ' clear a half-dead instance holding the frontend port
 
 ' FATHOM_AUTOSTOP=1 arms the watchdog: once every Fathom tab is closed, the
 ' backend shuts itself down and stops the frontend too.
-sh.Run "cmd /c cd /d """ & proj & "\backend"" && set FATHOM_AUTOSTOP=1 && .venv\Scripts\python.exe -m uvicorn app.main:app --port 8000", 0, False
+sh.Run "cmd /c cd /d """ & proj & "\backend"" && set FATHOM_AUTOSTOP=1 && .venv\Scripts\python.exe -m uvicorn app.main:app --port 8000 --reload --reload-dir app", 0, False
 sh.Run "cmd /c cd /d """ & proj & "\frontend"" && npm run dev", 0, False
 
 ' Open the browser as soon as the frontend answers (max ~20 s).

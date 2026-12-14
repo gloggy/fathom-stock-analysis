@@ -2,12 +2,24 @@ import { useEffect, useState } from 'react'
 import { api } from '../api/client'
 import type { Quote } from '../types'
 
+const REFRESH_MS = 60_000
+
 /** Live quotes for a set of symbols. One batched request prices the whole list
  * (the backend makes a single upstream call); any symbol the batch misses is
- * fetched on its own. The map fills in as data arrives; failed symbols map to null. */
+ * fetched on its own. The map fills in as data arrives; failed symbols map to null.
+ * Prices refresh every minute while the tab is visible. */
 export function useQuoteMap(symbols: string[], reloadToken = 0): Record<string, Quote | null> {
   const [map, setMap] = useState<Record<string, Quote | null>>({})
+  const [tick, setTick] = useState(0)
   const key = symbols.join(',')
+
+  // Live refresh: re-price once a minute (matches the backend's quote cache).
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') setTick((t) => t + 1)
+    }, REFRESH_MS)
+    return () => window.clearInterval(id)
+  }, [])
   useEffect(() => {
     if (!symbols.length) return
     let active = true
@@ -18,7 +30,8 @@ export function useQuoteMap(symbols: string[], reloadToken = 0): Record<string, 
         api
           .quote(encodeURIComponent(s))
           .then((q) => merge({ [s]: q }))
-          .catch(() => merge({ [s]: null })),
+          // Keep the last good price if a refresh fails.
+          .catch(() => active && setMap((m) => (m[s] ? m : { ...m, [s]: null }))),
       )
 
     api
@@ -39,6 +52,6 @@ export function useQuoteMap(symbols: string[], reloadToken = 0): Record<string, 
       active = false
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, reloadToken])
+  }, [key, reloadToken, tick])
   return map
 }

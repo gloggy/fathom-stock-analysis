@@ -20,6 +20,7 @@ log = logging.getLogger("fathom.autostop")
 AUTOSTOP_TIMEOUT = 20  # seconds with no heartbeat before shutting down
 _CHECK_EVERY = 3       # seconds between watchdog checks
 _FRONTEND_PORT = 5173
+_BACKEND_PORT = 8000
 
 _last_beat: float | None = None
 _lock = threading.Lock()
@@ -37,7 +38,9 @@ def heartbeat() -> None:
 
 
 def _kill_frontend() -> None:
-    """Stop whatever is listening on the Vite port (Windows)."""
+    """Stop the Vite dev server, and the uvicorn reloader process if there is
+    one (with --reload it owns port 8000 and would otherwise outlive us)."""
+    me = os.getpid()
     try:
         subprocess.run(
             [
@@ -45,10 +48,11 @@ def _kill_frontend() -> None:
                 "-NoProfile",
                 "-Command",
                 (
-                    f"$c=Get-NetTCPConnection -LocalPort {_FRONTEND_PORT} -State Listen "
-                    "-ErrorAction SilentlyContinue; if($c){ $c.OwningProcess | "
-                    "Sort-Object -Unique | ForEach-Object { Stop-Process -Id $_ -Force "
-                    "-ErrorAction SilentlyContinue } }"
+                    f"foreach($p in {_FRONTEND_PORT},{_BACKEND_PORT}){{"
+                    "$c=Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue; "
+                    "if($c){ $c.OwningProcess | Sort-Object -Unique | "
+                    f"Where-Object {{ $_ -ne {me} }} | "
+                    "ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue } } }"
                 ),
             ],
             timeout=10,
